@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.FriendDetailsPage"
+             Title="Friend Details"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15"
+                             Padding="20">
+            <!-- Friend Details Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Friend Name -->
+                    <Label Text="Friend Name:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding Friend.FriendName, Mode=TwoWay}"
+                           Placeholder="Enter friend's name"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+
+                    <!-- Friend City -->
+                    <Label Text="Friend City:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding Friend.FriendCity, Mode=TwoWay}"
+                           Placeholder="Enter city"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+   
+                           
+                    <!-- Friend Description -->
+                    <Label Text="Description:"
+
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Editor Text="{Binding Friend.FriendDescription, Mode=TwoWay}"
+                            Placeholder="Enter a description"
+                            FontSize="16"
+                            TextColor="Black"
+                            BackgroundColor="#F7F7F7"
+                            HeightRequest="100"
+                            AutoSize="TextChanges"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Changes Button -->
+            <Button Text="Save Changes"
+                    Command="{Binding SaveFriendCommand}"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Delete Button -->
+            <Button Text="Delete"
+                    Command="{Binding DeleteFriendCommand}"
+                    BackgroundColor="#E74C3C"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Meetings Section -->
+            <Label Text="Meetings Attending:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"/>
+
+            <CollectionView ItemsSource="{Binding Friend.MeetingFriends}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto">
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Meeting.MeetingName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Black"/>
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding Meeting.MeetingDate, StringFormat='{0:MMM dd, yyyy - HH:mm}'}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="{Binding Friend.FriendName, StringFormat='{0} is not attending any meetings. Maybe it is time to meet?'}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="Gray"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

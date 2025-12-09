@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.MeetingLocationDetailsPage"
+             Title="Location Details"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15"
+                             Padding="20">
+            <!-- Meeting Location Details Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Location Name -->
+                    <Label Text="Location Name:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding MeetingLocation.MeetingLocationName, Mode=TwoWay}"
+                           Placeholder="Enter location name"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+
+                    <!-- Location Address -->
+                    <Label Text="Location Address:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding MeetingLocation.MeetingLocationAddress, Mode=TwoWay}"
+                           Placeholder="Enter address"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+                           
+                    <!-- Location City -->
+                    <Label Text="City:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding MeetingLocation.MeetingLocationCity, Mode=TwoWay}"
+                           Placeholder="Enter city"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Changes Button -->
+            <Button Text="Save Changes"
+                    Command="{Binding SaveMeetingLocationCommand}"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

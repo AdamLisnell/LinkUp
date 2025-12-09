@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.Index"
+             Title="Link uPP"
+             BackgroundColor="#F4F5F7">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+
+            <!-- Breadcrumb Navigation -->
+            <Label Text="Examples / Home Page"
+                   FontSize="12"
+                   TextColor="Gray"
+                   Padding="0,10,0,20"/>
+
+            <Image Source="dotnet_bot.png"
+                    HeightRequest="300"
+                    WidthRequest="300"
+                    HorizontalOptions="Center"
+                    Aspect="AspectFit"/>
+
+            <!-- Buttons -->
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center"
+                                   Margin="0,0,0,25">
+                <Button Text="Create Meeting Yourself"
+                        Command="{Binding OpenAddMeetingCommand}"
+                        BackgroundColor="#88FF00"
+                        TextColor="Black"/>
+                <Button Text="Add New Friend"
+                        Command="{Binding OpenAddFriendCommand}"
+                        BackgroundColor="#88FF00"
+                        TextColor="Black"/>
+                <Button Text="Add New Event/Activity"
+                        Command="{Binding OpenAddEventCommand}"
+                        BackgroundColor="#88FF00"
+                        TextColor="Black"/>
+            </HorizontalStackLayout>
+
+            <!-- Upcoming Meetings Section -->
+            <Frame BackgroundColor="White"
+                   Padding="10"
+                   CornerRadius="10"
+                   HasShadow="True">
+                <VerticalStackLayout>
+
+                    <!-- Section Title -->
+                    <HorizontalStackLayout VerticalOptions="Center"
+                                           Margin="0,0,0,10">
+                        <Label Text="Today's / Upcoming Meetings"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               VerticalOptions="Center"
+                               HorizontalOptions="StartAndExpand"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Meetings Grid -->
+                    <CollectionView ItemsSource="{Binding UpcomingMeetings}">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="4"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="White"
+                                       Padding="10"
+                                       CornerRadius="10"
+                                       BorderColor="LightGray"
+                                       Margin="5">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding MeetingName}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding MeetingDate, StringFormat='{0:MMM dd, yyyy - HH:mm}'}"
+                                               FontSize="14"
+                                               TextColor="Black"/>
+                                        <Label Text="{Binding MeetingLocation.MeetingLocationAddress, TargetNullValue=''}"
+                                               FontSize="12"
+                                               TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <!-- Empty View -->
+                        <CollectionView.EmptyView>
+                            <Label Text="No upcoming meetings found."
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   FontSize="16"
+                                   FontAttributes="Italic"
+                                   TextColor="Gray"/>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.MeetingDetailsPage"
+             Title="Meeting Details"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15"
+                             Padding="20">
+            <!-- Meeting Details Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="12">
+                    <!-- Meeting Name -->
+                    <Label Text="Meeting Name:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding Meeting.MeetingName, Mode=TwoWay}"
+                           Placeholder="Enter meeting name"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+
+                    <!-- Meeting Date -->
+                    <Label Text="Meeting Date:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <DatePicker Date="{Binding Meeting.MeetingDate, Mode=TwoWay}"
+                                Format="yyyy-MM-dd"
+                                FontSize="16"
+                                TextColor="Black"
+                                BackgroundColor="#F7F7F7"/>
+
+                    <!-- Meeting Time -->
+                    <Label Text="Meeting Time:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <TimePicker Time="{Binding MeetingTime, Mode=TwoWay}"
+                                Format="HH:mm"
+                                FontSize="16"
+                                TextColor="Black"
+                                BackgroundColor="#F7F7F7"/>
+
+                    <!-- Meeting Location (Dropdown) -->
+                    <Label Text="Location:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Picker ItemsSource="{Binding Locations}"
+                            ItemDisplayBinding="{Binding MeetingLocationName}"
+                            SelectedItem="{Binding SelectedLocation, Mode=TwoWay}"
+                            FontSize="16"
+                            TextColor="Black"
+                            BackgroundColor="#F7F7F7"/>
+
+                    <Button Grid.Column="1"
+                            Text="Add New Location"
+                            Command="{Binding OpenAddMeetingLocationCommand}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="5"
+                            HeightRequest="30"
+                            WidthRequest="200"
+                            HorizontalOptions="Start"
+                            Margin="10,0,0,0"
+                            VerticalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Changes Button -->
+            <Button Text="Save Changes"
+                    Command="{Binding SaveMeetingCommand}"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Delete Button -->
+            <Button Text="Delete"
+                    Command="{Binding DeleteMeetingCommand}"
+                    BackgroundColor="#E74C3C"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Add Event Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Add Event to Meeting:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+
+                    <Picker ItemsSource="{Binding AvailableEvents}"
+                            ItemDisplayBinding="{Binding EventName}"
+                            SelectedItem="{Binding SelectedEvent, Mode=TwoWay}"
+                            FontSize="16"
+                            TextColor="Black"
+                            BackgroundColor="#F7F7F7"/>
+
+                    <Button Text="Add Event"
+                            Command="{Binding AddEventToMeetingCommand}"
+                            BackgroundColor="#9B59B6"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Padding="12"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Add Friend Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Add Friend to Meeting:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+
+                    <Picker ItemsSource="{Binding AvailableFriends}"
+                            ItemDisplayBinding="{Binding FriendName}"
+                            SelectedItem="{Binding SelectedFriend, Mode=TwoWay}"
+                            FontSize="16"
+                            TextColor="Black"
+                            BackgroundColor="#F7F7F7"/>
+
+                    <Button Text="Add Friend"
+                            Command="{Binding AddFriendToMeetingCommand}"
+                            BackgroundColor="#27AE60"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Padding="12"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Events Section -->
+            <Label Text="Associated Events:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"/>
+
+            <CollectionView ItemsSource="{Binding Meeting.MeetingEvents}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto">
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Event.EventName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Black"/>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="1"
+                                        Command="{Binding Path=BindingContext.RemoveEventCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                        CommandParameter="{Binding}"
+                                        Text="🗑️"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#E74C3C"
+                                        FontSize="18"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="End"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="No events associated with this meeting."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="Gray"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <!-- Friends Section -->
+            <Label Text="Attending Friends:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"/>
+
+            <CollectionView ItemsSource="{Binding Meeting.MeetingFriends}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto">
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Friend.FriendName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Black"/>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="1"
+                                        Command="{Binding Path=BindingContext.RemoveFriendCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                        CommandParameter="{Binding}"
+                                        Text="🗑️"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#E74C3C"
+                                        FontSize="18"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="End"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="No friends attending this meeting."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="Gray"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

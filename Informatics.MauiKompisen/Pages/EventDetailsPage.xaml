@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.EventDetailsPage"
+             Title="Event Details"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15"
+                             Padding="20">
+            <!-- Event Details Section -->
+            <Border Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Event Name -->
+                    <Label Text="Event Name:"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="Black"/>
+                    <Entry Text="{Binding Evt.EventName, Mode=TwoWay}"
+                           Placeholder="Enter event name"
+                           FontSize="16"
+                           TextColor="Black"
+                           BackgroundColor="#F7F7F7"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Changes Button -->
+            <Button Text="Save Changes"
+                    Command="{Binding SaveEventCommand}"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Delete Button -->
+            <Button Text="Delete"
+                    Command="{Binding DeleteEventCommand}"
+                    BackgroundColor="#E74C3C"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="12"/>
+
+            <!-- Meetings Section -->
+            <Label Text="Included in Meetings:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"/>
+
+            <CollectionView ItemsSource="{Binding Evt.MeetingEvents}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto">
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Meeting.MeetingName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Black"/>
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding Meeting.MeetingDate, StringFormat='{0:MMM dd, yyyy - HH:mm}'}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="{Binding Evt.EventName, StringFormat='{0} is not included in any meetings yet.'}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="Gray"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <!-- Companies Section -->
+            <Label Text="Hosted by Companies:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Black"
+                   Margin="0,15,0,0"/>
+
+            <CollectionView ItemsSource="{Binding Evt.Hosts}"
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#E0E0E0"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto,Auto,Auto">
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Company.CompanyName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="Black"/>
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding Company.CompanyMail}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+                                <Label Grid.Row="2"
+                                       Grid.Column="0"
+                                       Text="{Binding Company.CompanyTelephoneNumber, StringFormat='Tel: {0}'}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+                                <Label Grid.Row="3"
+                                       Grid.Column="0"
+                                       Text="{Binding Company.CompanyAddress}"
+                                       FontSize="14"
+                                       TextColor="Gray"/>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="1"
+                                        Grid.RowSpan="3"
+                                        Command="{Binding Path=BindingContext.RemoveCompanyCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                        CommandParameter="{Binding}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#E74C3C"
+                                        FontSize="18"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="End"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="{Binding Evt.EventName, StringFormat='{0} is not hosted by any companies yet.'}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="Gray"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

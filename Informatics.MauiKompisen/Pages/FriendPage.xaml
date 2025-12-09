@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.MauiKompisen.Pages.FriendPage"
+             Title="Friends">
+    <VerticalStackLayout Padding="15" Spacing="10">
+        
+        <!-- Add Friend Button -->
+        <Button Text="Add Friend"
+                Command="{Binding OpenAddFriendCommand}"
+                HorizontalOptions="Fill"
+                BackgroundColor="#3498DB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Padding="10"/>
+
+        <!-- CollectionView for Friend List -->
+        <CollectionView x:Name="FriendsList"
+                        ItemsSource="{Binding Friends}"
+                        SelectionMode="Single"
+                        VerticalOptions="FillAndExpand"
+                        ItemsUpdatingScrollMode="KeepItemsInView"
+                        HeightRequest="675">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" BackgroundColor="White">
+                        
+                        <!-- Friend Name -->
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="{Binding FriendName}"
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               AutomationId="FriendName"
+                               TextColor="Black"
+                               VerticalOptions="Center" />
+
+                        <!-- Friend City -->
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{Binding FriendCity, StringFormat='City: {0}'}"
+                               FontSize="16"
+                               AutomationId="FriendCity"
+                               TextColor="Gray"
+                               VerticalOptions="Center" />
+
+                        <!-- Tap Gesture for Selecting Friend -->
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Path=BindingContext.OpenFriendDetailsCommand,
+                                                  Source={x:Reference FriendsList}}"
+                                                  CommandParameter="{Binding FriendId}"/>
+                        </Grid.GestureRecognizers>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!-- Empty View -->
+            <CollectionView.EmptyView>
+                <Label Text="No friends found."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="16"
+                       FontAttributes="Italic"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <!-- Pagination Controls -->
+        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+            <Button Text="Previous"
+                    Command="{Binding PreviousPageCommand}"
+                    BackgroundColor="#3498DB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Padding="10"
+                    IsEnabled="{Binding HasPreviousPage}"
+                    WidthRequest="120"/>
+                    
+            <Button Text="Next"
+                    Command="{Binding NextPageCommand}"
+                    BackgroundColor="#3498DB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Padding="10"
+                    IsEnabled="{Binding HasNextPage}"
+                    WidthRequest="120"/>
+        </StackLayout>
+        
+        <!-- Pagination Info -->
+        <Label Text="{Binding PaginationText}"
+               HorizontalOptions="Center"
+               TextColor="Gray"
+               FontSize="14"/>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Informatics.MauiKompisen.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Informatics.MauiKompisen"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Informatics.MauiKompisen">
+
+    <TabBar>
+        <ShellSection Title="Index">
+            <ShellContent ContentTemplate="{DataTemplate local:Pages.Index}"/>
+        </ShellSection>
+        <ShellSection Title="Meetings">
+            <ShellContent ContentTemplate="{DataTemplate local:Pages.MeetingPage}"/>
+        </ShellSection>
+        <ShellSection Title="Friends">
+            <ShellContent ContentTemplate="{DataTemplate local:Pages.FriendPage}"/>
+        </ShellSection>
+        <ShellSection Title="Events">
+            <ShellContent ContentTemplate="{DataTemplate local:Pages.EventPage}"/>
+        </ShellSection>
+
+    </TabBar>
+</Shell>
